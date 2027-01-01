@@ -1,15 +1,17 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Granite & Ice — a curling match against an AI skip, built for the make.fun
+// best-curling-game bounty. The whole game lives in game/ as plain static files:
+// open game/index.html in a desktop browser and it plays fully offline, with no
+// library, no build step and zero network requests. You throw four stones per end
+// over three ends, aim with the mouse, set the turn with A/D, then sweep with
+// SPACE or a mouse scrub to stretch the shot and straighten its curl. The AI skip
+// reads the house each turn and picks between a draw, a guard and a takeout, and
+// the hammer swaps to whoever lost the last end, just like a real sheet of ice.
+// This program is only the hand-in step: it copies game/ and screenshots/ into
+// the output folder and writes dossier.json for the judge through the vendored
+// make.fun library, refusing anything over the scorer's caps with a clear report.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// Try the game first: serve this folder (node serve.ts) and open the page it names.
+// To rehearse the hand-in locally, point MAKEFUN_OUTPUT_DIR at a scratch folder:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
